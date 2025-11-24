@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "taskservice"
+dynamic = ["version"]
+description = ''
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "sriapul", email = "void@some.where" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = ["fastapi", "sqlmodel","uvicorn", "redis"]
+
+[project.urls]
+Documentation = "https://github.com/sriapul/taskservice#readme"
+Issues = "https://github.com/sriapul/taskservice/issues"
+Source = "https://github.com/sriapul/taskservice"
+
+[tool.hatch.version]
+path = "src/taskservice/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/taskservice tests}"
+
+[tool.hatch.envs.dev.scripts]
+server = "uvicorn src.taskservice.main:app --reload"
+[tool.coverage.run]
+source_pkgs = ["taskservice", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/taskservice/__about__.py",
+]
+
+[tool.coverage.paths]
+taskservice = ["src/taskservice", "*/taskservice/src/taskservice"]
+tests = ["tests", "*/taskservice/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
